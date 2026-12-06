@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GeoProj manifest v1 (draft)",
+  "type": "object",
+  "required": ["format", "formatVersion", "project", "crs", "items"],
+  "properties": {
+    "format": { "const": "geoproj" },
+    "formatVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+(-draft\\d+)?$" },
+    "project": {
+      "type": "object",
+      "required": ["name", "uuid", "created", "modified"],
+      "properties": {
+        "name": { "type": "string" }, "description": { "type": "string" },
+        "uuid": { "type": "string" },
+        "created": { "type": "string", "format": "date-time" },
+        "modified": { "type": "string", "format": "date-time" }
+      }
+    },
+    "crs": {
+      "type": "object",
+      "required": ["kind", "xyUnit"],
+      "properties": {
+        "kind": { "enum": ["epsg", "local"] }, "epsg": { "type": "integer" }, "wkt": { "type": "string" },
+        "xyUnit": { "enum": ["m", "ft", "deg"] }
+      }
+    },
+    "generator": { "type": "array", "items": { "type": "object", "required": ["app", "version", "time"] } },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "name"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,63}$" },
+          "type": { "type": "string" },
+          "name": { "type": "string" },
+          "storage": { "enum": ["embedded", "linked", "external"] },
+          "source": { "type": "object" }
+        }
+      }
+    },
+    "views": { "type": "object" },
+    "extensions": { "type": "object" }
+  }
+}
