@@ -117,7 +117,7 @@ function draw() {
 }
 
 // ---- load/save project ----
-$('demo').onclick = async () => { const r = await fetch('demo.geoproj.zip'); await setFiles(await readZip(new Uint8Array(await r.arrayBuffer()))); };
+$('demo').onclick = async () => { const r = await fetch('1-demo.geoproj.zip'); await setFiles(await readZip(new Uint8Array(await r.arrayBuffer()))); };
 $('newproj').onclick = () => { project = newProject('Zeuglodon Modeler project'); state.wells.clear(); state.pvt = null; renderProject(false); selectGrid(); };
 $('folder').onchange = async (e) => { const m = new Map(); const fl = [...e.target.files]; const root = fl[0]?.webkitRelativePath.split('/')[0] + '/'; for (const f of fl) m.set(f.webkitRelativePath.slice(root.length), new Uint8Array(await f.arrayBuffer())); await setFiles(m); };
 $('zip').onchange = async (e) => setFiles(await readZip(new Uint8Array(await e.target.files[0].arrayBuffer())));
