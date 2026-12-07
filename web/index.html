@@ -15,26 +15,28 @@ ul{padding-left:18px;margin:4px 0}pre{white-space:pre-wrap;font-size:12px}
 .warn{color:#8a4b00}.err{color:#b00020;font-weight:600}.ok{color:#0a6b1d}
 #legend{position:absolute;right:10px;top:10px;background:#fffd;border:1px solid #555;padding:6px;font-size:12px}
 :focus-visible{outline:3px solid #0050b3;outline-offset:2px}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="help/help.css"></head><body>
 <aside>
 <h1>Zeuglodon Modeler</h1>
+<button id="help-open" data-help-id="getting-started">Help (?)</button>
 <p>All data stays in this browser tab. Nothing is uploaded.</p>
-<button id="demo">Load built-in demo project</button><br>
-<label>Open project folder <input type="file" id="folder" webkitdirectory multiple></label><br>
-<label>Open project zip <input type="file" id="zip" accept=".zip"></label><br>
-<button id="newproj">New empty project</button><br>
-<button id="export" disabled>Export project as zip</button><br><button id="grdecl" disabled>Export grid as GRDECL</button>
+<button id="demo" data-help-id="act-demo">Load built-in demo project</button><br>
+<label>Open project folder <input type="file" id="folder" data-help-id="act-open-folder" webkitdirectory multiple></label><br>
+<label>Open project zip <input type="file" id="zip" data-help-id="act-open-zip" accept=".zip"></label><br>
+<button id="newproj" data-help-id="act-new-project">New empty project</button><br>
+<button id="export" data-help-id="act-export-zip" disabled>Export project as zip</button><br><button id="grdecl" data-help-id="act-export-grdecl" disabled>Export grid as GRDECL</button>
 <h2>Project</h2><div id="info">No project loaded.</div>
 <h2>Items</h2><ul id="items"></ul>
 <h2>Grid view</h2>
-<label>Grid <select id="grid"></select></label><br>
-<label>Colour by <select id="prop"></select></label><br>
-<label><input type="checkbox" id="edges" checked> Show cell edges</label><br>
-<label><input type="checkbox" id="vert"> Vertical exaggeration x5</label><br>
-<label>Layer <input type="range" id="layer" min="0" max="0" value="0"> <span id="layerv">all</span></label><br>
+<label>Grid <select id="grid" data-help-id="act-grid-select"></select></label><br>
+<label>Colour by <select id="prop" data-help-id="act-grid-select"></select></label><br>
+<label><input type="checkbox" id="edges" data-help-id="act-edges" checked> Show cell edges</label><br>
+<label><input type="checkbox" id="vert" data-help-id="act-vert"> Vertical exaggeration x5</label><br>
+<label>Layer <input type="range" id="layer" data-help-id="act-layer" min="0" max="0" value="0"> <span id="layerv">all</span></label><br>
 <small>Drag to rotate, wheel to zoom. Keys: arrows rotate, +/- zoom.</small>
 
-<details id="p-build"><summary>Build grid</summary>
+<details id="p-build" data-help-id="act-build-grid"><summary>Build grid</summary>
 <label>ni <input type="number" id="b-ni" value="20" min="1"></label>
 <label>nj <input type="number" id="b-nj" value="16" min="1"></label>
 <label>nk <input type="number" id="b-nk" value="6" min="1"></label><br>
@@ -44,25 +46,25 @@ ul{padding-left:18px;margin:4px 0}pre{white-space:pre-wrap;font-size:12px}
 <label>base depth <input type="number" id="b-base" value="1100"></label><br>
 Faults (JSON array: axis "i"/"j", index, throw; optional dip 0..80, dipDir 1/-1, listric {detach, p}):<br>
 <textarea id="b-faults" rows="3">[{"axis":"i","index":10,"throw":25}]</textarea>
-<button id="b-go">Build grid</button> <span id="b-msg"></span>
+<button id="b-go" data-help-id="act-build-grid">Build grid</button> <span id="b-msg"></span>
 </details>
 
-<details id="p-wells"><summary>Wells</summary>
-<label>Import LAS 2.0 file <input type="file" id="w-las" accept=".las,.LAS"></label>
+<details id="p-wells" data-help-id="act-las"><summary>Wells</summary>
+<label>Import LAS 2.0 file <input type="file" id="w-las" data-help-id="act-las" accept=".las,.LAS"></label>
 <label>Well <select id="w-sel"></select></label> <span id="w-info"></span><br>
 Deviation survey (CSV rows md,incl,azi, MD increasing):<br>
 <textarea id="w-survey" rows="3" placeholder="0,0,0&#10;1000,0,0"></textarea>
 <label>head X <input type="number" id="w-x" value="500"></label>
 <label>head Y <input type="number" id="w-y" value="400"></label>
 <label>KB depth <input type="number" id="w-z" value="0"></label><br>
-<button id="w-path">Compute well path</button> <span id="w-pathmsg"></span><br>
+<button id="w-path" data-help-id="act-wellpath">Compute well path</button> <span id="w-pathmsg"></span><br>
 Block a log onto the selected grid:<br>
 <label>curve <select id="w-curve"></select></label>
 <label>method <select id="w-method"><option>arithmetic</option><option>harmonic</option><option>geometric</option><option>majority</option></select></label><br>
-<button id="w-block">Block log to property</button> <span id="w-blockmsg"></span>
+<button id="w-block" data-help-id="act-block-log">Block log to property</button> <span id="w-blockmsg"></span>
 </details>
 
-<details id="p-sgs"><summary>Property modelling (SGS)</summary>
+<details id="p-sgs" data-help-id="act-sgs"><summary>Property modelling (SGS)</summary>
 Fills the selected grid by sequential Gaussian simulation. Reference values define the histogram (required unless a conditioning property is chosen):<br>
 <textarea id="g-ref" rows="2">0.05,0.12,0.18,0.22,0.27</textarea>
 <label>condition on <select id="g-cond"></select></label> (optional: blocked-log property; its finite cells become hard data)<br>
@@ -75,26 +77,26 @@ Fills the selected grid by sequential Gaussian simulation. Reference values defi
 <label>azimuth <input type="number" id="g-az" value="0"></label>
 <label>seed <input type="number" id="g-seed" value="1" min="0"></label>
 <label>name <input type="text" id="g-name" value="PORO (SGS)" size="14"></label><br>
-<button id="g-go">Simulate property</button> <span id="g-msg"></span>
+<button id="g-go" data-help-id="act-sgs">Simulate property</button> <span id="g-msg"></span>
 </details>
 
-<details id="p-vol"><summary>Volumetrics</summary>
+<details id="p-vol" data-help-id="act-vol-det"><summary>Volumetrics</summary>
 Uses the selected grid.<br>
 <label>porosity <select id="v-poro"></select></label> constant <input type="number" id="v-poroc" value="0.2" step="0.01"><br>
 <label>Sw <select id="v-sw"></select></label> constant <input type="number" id="v-swc" value="0.3" step="0.01"><br>
 <label>NTG <input type="number" id="v-ntg" value="1" step="0.05" min="0" max="1"></label>
 <label>contact depth <input type="number" id="v-owc" value="1050"></label>
 <label>Bo <input type="number" id="v-bo" value="1.2" step="0.01" min="0.9"></label><br>
-<button id="v-go">Compute volumes</button><br>
+<button id="v-go" data-help-id="act-vol-det">Compute volumes</button><br>
 Monte Carlo: <label>realizations <input type="number" id="v-n" value="500" min="10" max="20000"></label>
 <label>seed <input type="number" id="v-seed" value="1" min="0"></label><br>
 Distributions JSON (keys: contact, fvf, swMult, poroMult, ntgMult):<br>
 <textarea id="v-dists" rows="3">{"contact":{"type":"triangular","min":1040,"mode":1050,"max":1060},"poroMult":{"type":"normal","mean":1,"sd":0.1,"min":0.5,"max":1.5},"fvf":{"type":"uniform","min":1.15,"max":1.25}}</textarea>
-<button id="v-mc">Run Monte Carlo</button>
+<button id="v-mc" data-help-id="act-vol-mc">Run Monte Carlo</button>
 <pre id="v-out"></pre>
 </details>
 
-<details id="p-pvt"><summary>Fluid and relperm tables</summary>
+<details id="p-pvt" data-help-id="act-pvt"><summary>Fluid and relperm tables</summary>
 Public correlations (Standing, Vasquez-Beggs, Beggs-Robinson, Hall-Yarborough, Lee-Gonzalez-Eakin). Not validated against lab data.<br>
 <label>oil API <input type="number" id="f-api" value="32" step="0.5"></label>
 <label>gas gravity <input type="number" id="f-gg" value="0.75" step="0.01"></label>
@@ -115,11 +117,11 @@ SGOF: <label>sorg <input type="number" id="f-sorg" value="0.2" step="0.01"></lab
 <label>krog end <input type="number" id="f-kroge" value="0.9" step="0.05"></label>
 <label>ng <input type="number" id="f-ng" value="2" step="0.5"></label>
 <label>nog <input type="number" id="f-nog" value="2" step="0.5"></label><br>
-<button id="f-go">Compute tables</button> <span id="f-msg"></span>
+<button id="f-go" data-help-id="act-pvt">Compute tables</button> <span id="f-msg"></span>
 <pre id="f-out"></pre>
 </details>
 
-<details id="p-deck"><summary>Deck export (no simulation)</summary>
+<details id="p-deck" data-help-id="act-deck"><summary>Deck export (no simulation)</summary>
 Builds an Eclipse-style deck from the selected grid and the tables above. The deck is not run here; check it in a simulator.<br>
 <label>title <input type="text" id="d-title" value="Zeuglodon Modeler case" size="16"></label>
 <label>start <input type="text" id="d-start" value="2027-01-01" size="10"></label>
@@ -134,13 +136,14 @@ Builds an Eclipse-style deck from the selected grid and the tables above. The de
 <label>kv/kh <input type="number" id="d-kvkh" value="0.1" step="0.01" min="0.001"></label><br>
 Wells JSON (i, j, k 1-based; type PROD or INJ; rate in m3/day):<br>
 <textarea id="d-wells" rows="3">[{"name":"P1","type":"PROD","i":5,"j":4,"k1":3,"k2":6,"rate":100},{"name":"I1","type":"INJ","i":15,"j":12,"k1":1,"k2":3,"rate":150}]</textarea>
-<button id="d-go">Build deck</button> <span id="d-msg"></span>
+<button id="d-go" data-help-id="act-deck">Build deck</button> <span id="d-msg"></span>
 <pre id="d-out"></pre>
-<button id="d-dldata" disabled>Download .DATA</button> <button id="d-dlgrid" disabled>Download GRID.GRDECL</button>
+<button id="d-dldata" data-help-id="act-dl-deck" disabled>Download .DATA</button> <button id="d-dlgrid" data-help-id="act-dl-deck" disabled>Download GRID.GRDECL</button>
 </details>
 
 <h2>Grid quality</h2><pre id="stats"></pre>
 <h2>Validation</h2><pre id="valid"></pre>
 </aside>
 <main><canvas id="cv" tabindex="0" aria-label="3D reservoir grid view"></canvas><div id="legend"></div></main>
+<script src="help/help.js"></script>
 <script type="module" src="app.js"></script></body></html>

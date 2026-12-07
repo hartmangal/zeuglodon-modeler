@@ -1,0 +1,9 @@
+#help-panel{position:fixed;top:0;right:0;width:min(460px,100vw);height:100vh;background:#fff;color:#111;border-left:2px solid #444;box-shadow:-4px 0 12px #0003;z-index:1000;display:none;flex-direction:column;font:14px system-ui,sans-serif}
+#help-panel.open{display:flex}
+#help-panel header{padding:8px;border-bottom:1px solid #aaa;display:flex;gap:6px}
+#help-panel input{flex:1;font:inherit;padding:4px}
+#help-body{flex:1;overflow:auto;padding:10px}
+#help-body ol{padding-left:20px}#help-body li{margin:4px 0}
+#help-body .hl{display:block;margin:3px 0;padding:0;border:0;background:none;color:#0050b3;text-align:left;cursor:pointer;text-decoration:underline}
+#help-foot{padding:6px 10px;border-top:1px solid #aaa;font-size:11px;color:#444}
+.help-q{margin-left:4px;padding:0 5px;font-size:11px}

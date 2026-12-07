@@ -1,0 +1,414 @@
+{
+ "app": "resmodel",
+ "app_version": "0.2.0-ui",
+ "help_version": 1,
+ "updated": "2026-12-07",
+ "copyright": "Copyright (c) 2026 Gal Hartman. All rights reserved.",
+ "topics": [
+  {
+   "id": "act-block-log",
+   "title": "Block a log onto the grid",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "2026-12-07",
+   "keywords": "block upscale log grid arithmetic harmonic geometric majority",
+   "related": [
+    "act-sgs"
+   ],
+   "controls": [
+    "act-block-log"
+   ],
+   "body": "Average a log curve into grid cells along the well.\n\nBefore you start: Well path computed, grid selected.\n\n1. Choose **curve**.\n2. Choose **method**: arithmetic, harmonic, geometric, majority (use majority for facies codes).\n3. Click **Block log to property**.\n\nExpected result: A message such as \"7 cells blocked\" and a new property named \"<curve> blocked (<well>)\" that appears in **condition on** and **Colour by**.\n\nCommon problems: Zero cells blocked: the path may lie outside the grid."
+  },
+  {
+   "id": "act-build-grid",
+   "title": "Build a grid with faults",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "2026-12-07",
+   "keywords": "build grid faults throw dip listric ni nj nk dx dy depth",
+   "related": [
+    "wf-volumes"
+   ],
+   "controls": [
+    "act-build-grid"
+   ],
+   "body": "Create a corner-point grid with flat top and base and optional faults.\n\nBefore you start: A project (new or loaded).\n\n1. Open **Build grid**.\n2. Set **ni**, **nj**, **nk** (cell counts), **dx** and **dy** (m).\n3. Set **top depth** and **base depth** (m, positive down).\n4. Optional: edit the faults list. Each fault has axis \"i\" or \"j\", index, throw; optional dip 0 to 80 and dipDir 1 or -1; optional listric {detach, p}.\n5. Click **Build grid**.\n\nExpected result: New grid added and drawn; the message shows the build time and **Grid quality** shows cell count and bulk volume.\n\nCommon problems: Message next to the button explains bad input. Invalid JSON in the faults box shows the JSON parser error, for example \"Unexpected token\". Dipping faults are an approximation (staircase), listric faults are a parametric throw decay."
+  },
+  {
+   "id": "act-deck",
+   "title": "Build a simulator deck",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "2026-12-07",
+   "keywords": "deck data eclipse wells owc goc datum permeability kvkh",
+   "related": [
+    "wf-deck"
+   ],
+   "controls": [
+    "act-deck"
+   ],
+   "body": "Assemble an Eclipse-style deck.\n\nBefore you start: Grid selected, tables computed.\n\n1. Open **Deck export (no simulation)**.\n2. Set title, start, end, datum, pressure, OWC, GOC, rock settings.\n3. Choose permeability and kv/kh.\n4. Edit **Wells JSON** (i, j, k1, k2 are 1-based; type PROD or INJ).\n5. Click **Build deck**.\n\nExpected result: Message \"deck built (N lines)\", the checker result (\"no errors\" when clean), and the two download buttons become enabled.\n\nCommon problems: The app never runs a simulation."
+  },
+  {
+   "id": "act-demo",
+   "title": "Load the built-in demo",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "2026-12-07",
+   "keywords": "demo example sample",
+   "related": [
+    "getting-started"
+   ],
+   "controls": [
+    "act-demo"
+   ],
+   "body": "Load a ready example project.\n\nBefore you start: None.\n\n1. Click **Load built-in demo project**.\n\nExpected result: Demo grid appears.\n\nCommon problems: Adding ?demo=1 to the address loads it automatically."
+  },
+  {
+   "id": "act-dl-deck",
+   "title": "Download deck files",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "",
+   "keywords": "download data grdecl deck",
+   "related": [
+    "act-deck"
+   ],
+   "controls": [
+    "act-dl-deck"
+   ],
+   "body": "Save the deck and grid.\n\nBefore you start: Deck built.\n\n1. Click **Download .DATA**.\n2. Click **Download GRID.GRDECL**.\n\nExpected result: Two files downloaded.\n\nCommon problems: Buttons are greyed out until a deck is built."
+  },
+  {
+   "id": "act-edges",
+   "title": "Show cell edges",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "",
+   "keywords": "edges lines cells wireframe",
+   "related": [
+    "act-grid-select"
+   ],
+   "controls": [
+    "act-edges"
+   ],
+   "body": "Toggle cell outlines.\n\nBefore you start: Grid shown.\n\n1. Tick or untick **Show cell edges**.\n\nExpected result: Edges shown or hidden.\n\nCommon problems: none known."
+  },
+  {
+   "id": "act-export-grdecl",
+   "title": "Export grid as GRDECL",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "",
+   "keywords": "grdecl export grid eclipse",
+   "related": [
+    "wf-deck"
+   ],
+   "controls": [
+    "act-export-grdecl"
+   ],
+   "body": "Write the selected grid as a GRDECL file.\n\nBefore you start: A grid is loaded.\n\n1. Select the **Grid**.\n2. Click **Export grid as GRDECL**.\n\nExpected result: A .GRDECL file downloads.\n\nCommon problems: Greyed out without a project."
+  },
+  {
+   "id": "act-export-zip",
+   "title": "Export project as zip",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "",
+   "keywords": "save export zip download",
+   "related": [
+    "getting-started"
+   ],
+   "controls": [
+    "act-export-zip"
+   ],
+   "body": "Save the project, including unknown items.\n\nBefore you start: A project is loaded (the button is greyed out otherwise).\n\n1. Click **Export project as zip**.\n2. Save the downloaded file.\n\nExpected result: A .zip you can open again later.\n\nCommon problems: Button greyed out: load or create a project first."
+  },
+  {
+   "id": "act-grid-select",
+   "title": "Choose the grid and colour property",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "2026-12-07",
+   "keywords": "grid select colour color property viridis legend",
+   "related": [
+    "act-layer"
+   ],
+   "controls": [
+    "act-grid-select"
+   ],
+   "body": "Pick what the main view draws.\n\nBefore you start: A project with a grid.\n\n1. Choose from **Grid**.\n2. Choose from **Colour by**.\n3. Read the legend at top right.\n\nExpected result: Grid recoloured with numeric legend.\n\nCommon problems: Colour by shows no entries when the grid has no properties."
+  },
+  {
+   "id": "act-las",
+   "title": "Import a LAS well log",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "2026-12-07",
+   "keywords": "las well log import curve",
+   "related": [
+    "act-wellpath",
+    "act-block-log"
+   ],
+   "controls": [
+    "act-las"
+   ],
+   "body": "Add a well and its curves from a LAS 2.0 file.\n\nBefore you start: A project.\n\n1. Open **Wells**.\n2. Click **Import LAS 2.0 file** and choose the .las file.\n3. Pick the well in **Well**.\n\nExpected result: Message such as \"11 samples, 2 curves\"; the well appears in **Well** and its curves (depth excluded) in **curve**.\n\nCommon problems: Only LAS 2.0 is supported."
+  },
+  {
+   "id": "act-layer",
+   "title": "Layer filter and view controls",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "2026-12-07",
+   "keywords": "layer filter rotate zoom keys mouse",
+   "related": [
+    "act-grid-select"
+   ],
+   "controls": [
+    "act-layer"
+   ],
+   "body": "Show one layer, or all.\n\nBefore you start: Grid shown.\n\n1. Move the **Layer** slider; \"all\" is the default.\n2. Drag in the view to rotate, use the wheel to zoom.\n3. Keys: arrows rotate, + and - zoom.\n\nExpected result: One layer shown; the label next to the slider changes from \"all\" to \"layer N\".\n\nCommon problems: Click the view first so it has keyboard focus."
+  },
+  {
+   "id": "act-new-project",
+   "title": "New empty project",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "2026-12-07",
+   "keywords": "new empty blank project",
+   "related": [
+    "act-build-grid"
+   ],
+   "controls": [
+    "act-new-project"
+   ],
+   "body": "Start a project with no grid.\n\nBefore you start: None.\n\n1. Click **New empty project**.\n2. Open **Build grid** to add a grid.\n\nExpected result: Empty project.\n\nCommon problems: Unsaved work in the current project is replaced."
+  },
+  {
+   "id": "act-open-folder",
+   "title": "Open a project folder",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "",
+   "keywords": "open folder directory geoproj",
+   "related": [
+    "act-open-zip"
+   ],
+   "controls": [
+    "act-open-folder"
+   ],
+   "body": "Open a GeoProj project stored as a folder.\n\nBefore you start: A project folder.\n\n1. Click **Open project folder**.\n2. Choose the folder and confirm.\n\nExpected result: Project loaded.\n\nCommon problems: Browser asks permission to read the folder: allow it. Nothing is uploaded."
+  },
+  {
+   "id": "act-open-zip",
+   "title": "Open a project zip",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "",
+   "keywords": "open zip archive geoproj",
+   "related": [
+    "act-open-folder"
+   ],
+   "controls": [
+    "act-open-zip"
+   ],
+   "body": "Open a GeoProj project saved as a zip.\n\nBefore you start: A .zip project file.\n\n1. Click **Open project zip**.\n2. Choose the .zip file.\n\nExpected result: Project loaded.\n\nCommon problems: Stored and deflate zips both work. A non-GeoProj zip shows a validation message."
+  },
+  {
+   "id": "act-pvt",
+   "title": "Fluid and relperm tables",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "2026-12-07",
+   "keywords": "pvt relperm swof sgof corey correlation standing",
+   "related": [
+    "wf-deck"
+   ],
+   "controls": [
+    "act-pvt"
+   ],
+   "body": "Compute black-oil PVT and relative permeability tables.\n\nBefore you start: None.\n\n1. Open **Fluid and relperm tables**.\n2. Enter oil API, gas gravity, temperature, Rs, pMax.\n3. Enter SWOF and SGOF parameters.\n4. Click **Compute tables**.\n\nExpected result: Tables in the output box.\n\nCommon problems: Public correlations only, not validated against lab data."
+  },
+  {
+   "id": "act-sgs",
+   "title": "Simulate a property (SGS)",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "2026-12-07",
+   "keywords": "sgs sequential gaussian simulation porosity variogram seed",
+   "related": [
+    "wf-volumes"
+   ],
+   "controls": [
+    "act-sgs"
+   ],
+   "body": "Fill the grid with a stochastic property.\n\nBefore you start: Grid selected.\n\n1. Open **Property modelling (SGS)**.\n2. Enter **reference values** (histogram) or choose **condition on** a blocked log.\n3. Set **variogram** type, **sill**, **nugget**, **range X**, **range Y**, **range Z**, **azimuth**.\n4. Set **seed** and **name**.\n5. Click **Simulate property**.\n\nExpected result: New property with the given name (default \"PORO (SGS)\"). The message next to the button shows the cell count and time. The property then appears under **Colour by** and in the **porosity** list of **Volumetrics**.\n\nCommon problems: Same seed gives the same result. Big grids take time."
+  },
+  {
+   "id": "act-vert",
+   "title": "Vertical exaggeration",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "",
+   "keywords": "vertical exaggeration scale thin",
+   "related": [
+    "act-grid-select"
+   ],
+   "controls": [
+    "act-vert"
+   ],
+   "body": "Stretch the grid vertically by 5.\n\nBefore you start: Grid shown.\n\n1. Tick **Vertical exaggeration x5**.\n\nExpected result: Grid drawn five times taller.\n\nCommon problems: none known."
+  },
+  {
+   "id": "act-vol-det",
+   "title": "Deterministic volumes",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "2026-12-07",
+   "keywords": "volumes in place stoiip contact porosity sw ntg bo",
+   "related": [
+    "act-vol-mc"
+   ],
+   "controls": [
+    "act-vol-det"
+   ],
+   "body": "Oil in place above a contact.\n\nBefore you start: Grid selected.\n\n1. Open **Volumetrics**.\n2. Pick **porosity** and **Sw** properties or constants.\n3. Set **NTG**, **contact depth**, **Bo**.\n4. Click **Compute volumes**.\n\nExpected result: Output box lists GRV above contact, pore volume, HCPV and STOIIP in Sm3 and MMstb.\n\nCommon problems: none known."
+  },
+  {
+   "id": "act-vol-mc",
+   "title": "Monte Carlo volumes",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "2026-12-07",
+   "keywords": "monte carlo p90 p50 p10 uncertainty distributions",
+   "related": [
+    "act-vol-det"
+   ],
+   "controls": [
+    "act-vol-mc"
+   ],
+   "body": "Volume range from uncertain inputs.\n\nBefore you start: Deterministic inputs set.\n\n1. Set **realizations** and **seed**.\n2. Edit **Distributions JSON** (keys contact, fvf, swMult, poroMult, ntgMult).\n3. Click **Run Monte Carlo**.\n\nExpected result: P90, P50, P10 in million stock tank barrels.\n\nCommon problems: P90 is the exceedance value: 90% of outcomes are higher."
+  },
+  {
+   "id": "act-wellpath",
+   "title": "Compute a well path",
+   "type": "action",
+   "app_version": "0.2.0-ui",
+   "reviewed": "2026-12-07",
+   "keywords": "well path deviation survey minimum curvature md inclination azimuth",
+   "related": [
+    "act-block-log"
+   ],
+   "controls": [
+    "act-wellpath"
+   ],
+   "body": "Make a 3D path from a deviation survey.\n\nBefore you start: A well imported.\n\n1. Paste survey rows md,incl,azi in **Deviation survey** (MD increasing).\n2. Set **head X**, **head Y**, **KB depth**.\n3. Click **Compute well path**.\n\nExpected result: Path computed by minimum curvature.\n\nCommon problems: Message shows errors such as MD not increasing."
+  },
+  {
+   "id": "concept-limits",
+   "title": "Honest limits",
+   "type": "concept",
+   "app_version": "0.2.0-ui",
+   "reviewed": "",
+   "keywords": "limits accuracy validation validated",
+   "related": [
+    "act-pvt"
+   ],
+   "controls": [],
+   "body": "What the app does not do.\n\nBefore you start: nothing.\n\n1. PVT correlations are textbook equations, not lab validated.\n2. The deck checker is a structural check, not an Eclipse parser.\n3. Dipping faults are a staircase approximation.\n4. No simulation is run in the app.\n\nExpected result: see steps.\n\nCommon problems: none known."
+  },
+  {
+   "id": "concept-units",
+   "title": "Units and conventions",
+   "type": "concept",
+   "app_version": "0.2.0-ui",
+   "reviewed": "",
+   "keywords": "units depth z positive down cell index p90",
+   "related": [
+    "act-vol-mc"
+   ],
+   "controls": [],
+   "body": "Conventions used across the app.\n\nBefore you start: nothing.\n\n1. Depth is positive down, in metres.\n2. Cell index = (k*nj + j)*ni + i.\n3. Deck wells are 1-based; rates in m3/day.\n\nExpected result: see steps.\n\nCommon problems: none known."
+  },
+  {
+   "id": "getting-started",
+   "title": "Getting started",
+   "type": "concept",
+   "app_version": "0.2.0-ui",
+   "reviewed": "2026-12-07",
+   "keywords": "start begin overview local privacy",
+   "related": [
+    "act-demo",
+    "act-open-folder",
+    "wf-volumes"
+   ],
+   "controls": [
+    "getting-started"
+   ],
+   "body": "Zeuglodon Modeler (resmodel) is a local reservoir modelling tool. All data stays in this browser tab. Nothing is uploaded.\n\nBefore you start: Serve the app folder locally (python3 -m http.server 8765) and open web/index.html.\n\n1. Click **Load built-in demo project** to see a finished example, or **New empty project** to start clean.\n2. Use the **Grid view** controls to look at the grid.\n3. Open a panel (**Build grid**, **Wells**, **Property modelling (SGS)**, **Volumetrics**, **Fluid and relperm tables**, **Deck export (no simulation)**) to work.\n4. Click **Export project as zip** to save.\n\nExpected result: A project is loaded and the grid is drawn in the main view.\n\nCommon problems: Nothing happens on Help: the help file needs the app served over http, not opened as a plain file."
+  },
+  {
+   "id": "ts-messages",
+   "title": "Troubleshooting: messages next to buttons",
+   "type": "troubleshooting",
+   "app_version": "0.2.0-ui",
+   "reviewed": "2026-12-07",
+   "keywords": "error message fail red problem",
+   "related": [
+    "getting-started"
+   ],
+   "controls": [],
+   "body": "Reading error messages.\n\nBefore you start: nothing.\n\n1. Look next to the button you clicked for a message.\n2. Fix the input named in it, then click again.\n3. Check **Validation** at the bottom of the side panel for project problems.\n\nExpected result: see steps.\n\nCommon problems: If help will not open, serve the app over http."
+  },
+  {
+   "id": "wf-deck",
+   "title": "Workflow: from grid to simulator deck",
+   "type": "workflow",
+   "app_version": "0.2.0-ui",
+   "reviewed": "2026-12-07",
+   "keywords": "deck eclipse opm simulation export workflow",
+   "related": [
+    "act-build-grid",
+    "act-pvt",
+    "act-deck"
+   ],
+   "controls": [],
+   "body": "Produce an Eclipse-style deck and GRDECL to run in an external simulator.\n\nBefore you start: A grid exists (built or loaded) and is selected.\n\n1. Compute fluid and relperm tables (act-pvt).\n2. Fill deck settings and wells (act-deck) and click **Build deck**.\n3. Read the checker messages.\n4. Click **Download .DATA** and **Download GRID.GRDECL**.\n5. Run the deck in your simulator. The app does not run simulations.\n\nExpected result: Two files you can load in a simulator.\n\nCommon problems: Checker errors list what to fix. The checker is a structural check, not a full Eclipse parser."
+  },
+  {
+   "id": "wf-open-inspect",
+   "title": "Workflow: open an existing project and inspect it",
+   "type": "workflow",
+   "app_version": "0.2.0-ui",
+   "reviewed": "2026-12-07",
+   "keywords": "open load inspect project quality",
+   "related": [
+    "act-open-folder",
+    "act-open-zip",
+    "act-grid-select"
+   ],
+   "controls": [],
+   "body": "Open a GeoProj project and check the grid.\n\nBefore you start: A GeoProj project folder or zip.\n\n1. Open it (act-open-folder or act-open-zip).\n2. Read **Project** and **Items**.\n3. Pick a **Grid** and **Colour by** property.\n4. Read **Grid quality** and **Validation** at the bottom of the side panel.\n\nExpected result: Grid drawn, quality stats shown (bulk volume, negative thickness).\n\nCommon problems: **Validation** shows \"WARN draft version, may change\" for GeoProj draft projects; this is a warning, not a failure. Other messages list manifest problems. Unknown items are kept on export."
+  },
+  {
+   "id": "wf-volumes",
+   "title": "Workflow: from nothing to in-place volumes",
+   "type": "workflow",
+   "app_version": "0.2.0-ui",
+   "reviewed": "2026-12-07",
+   "keywords": "volumes stoiip workflow end to end grid wells sgs",
+   "related": [
+    "act-build-grid",
+    "act-las",
+    "act-block-log",
+    "act-sgs",
+    "act-vol-det",
+    "act-vol-mc"
+   ],
+   "controls": [],
+   "body": "Build a grid, condition a property on well logs, and compute oil in place.\n\nBefore you start: Click **New empty project**.\n\n1. Build the grid (topic act-build-grid).\n2. Import a LAS file and compute the well path (act-las, act-wellpath).\n3. Block a log onto the grid (act-block-log).\n4. Run the property simulation, conditioned on the blocked log (act-sgs).\n5. Open **Volumetrics** and pick the new property in **porosity** (otherwise the constant is used). Compute deterministic volumes (act-vol-det), then Monte Carlo (act-vol-mc).\n6. Click **Export project as zip**.\n\nExpected result: In-place volume and P90/P50/P10 in million stock tank barrels.\n\nCommon problems: If volumes are zero, check that the contact depth lies within the grid depth range."
+  }
+ ]
+}
