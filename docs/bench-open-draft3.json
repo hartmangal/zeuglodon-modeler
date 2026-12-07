@@ -1,0 +1,52 @@
+{
+ "node": "v22.23.5",
+ "cube": [
+  256,
+  256,
+  400
+ ],
+ "raw_MB": 100,
+ "cases": [
+  {
+   "label": "32x32x64",
+   "chunks": "32x32x64",
+   "n_chunks": 448,
+   "write_chunks_ms": 211,
+   "write_zip_ms": 302,
+   "zip_MB": 100.1,
+   "open_zip_ms": 1.9,
+   "open_folder_ms": 3.4,
+   "inline_slice_ms": 34.9,
+   "xline_slice_ms": 33.9,
+   "time_slice_ms": 44.3,
+   "trace_ms": 3.9,
+   "sub_cube_100_ms": 66.8,
+   "sub_cube_100_noverify_ms": 33.8,
+   "inline_noverify_ms": 16.9,
+   "full_read_ms": 350.5,
+   "verify_all_ms": 249.1,
+   "old_nonlazy_full_open_ms": 381
+  },
+  {
+   "label": "16x16x400",
+   "chunks": "16x16x400",
+   "n_chunks": 256,
+   "write_chunks_ms": 132,
+   "write_zip_ms": 281,
+   "zip_MB": 100.1,
+   "open_zip_ms": 1.5,
+   "open_folder_ms": 2.8,
+   "inline_slice_ms": 17.1,
+   "xline_slice_ms": 15.6,
+   "time_slice_ms": 227.2,
+   "trace_ms": 0.8,
+   "sub_cube_100_ms": 42.6,
+   "sub_cube_100_noverify_ms": 22.7,
+   "inline_noverify_ms": 7,
+   "full_read_ms": 273.9,
+   "verify_all_ms": 283.4,
+   "old_nonlazy_full_open_ms": 436
+  }
+ ],
+ "total_s": 6.3
+}
