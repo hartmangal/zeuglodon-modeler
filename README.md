@@ -22,3 +22,7 @@ Test: `./run-tests.sh` (Node 20+). A headless UI smoke test lives outside the re
 - The deck checker is our own structural check, not an Eclipse parser.
 - Dipping faults are a depth-varying staircase cut, not a true inclined fault surface. Listric faults are a parametric throw-decay model.
 - Big-grid and browser timings: see docs/bench-*.json (measured in this environment, 2 vCPU / 2 GB sandbox).
+
+## Licence
+
+Copyright (c) 2026 Gal Hartman. All rights reserved. See LICENSE. F3 data and files made from it are covered by NOTICE-F3.md.
