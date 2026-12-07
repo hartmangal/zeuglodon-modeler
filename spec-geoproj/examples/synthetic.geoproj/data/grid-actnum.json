@@ -1,0 +1,13 @@
+{
+  "dtype": "uint8",
+  "shape": [
+    18
+  ],
+  "order": "C",
+  "endian": "little",
+  "nodata": null,
+  "files": [
+    "grid-actnum.bin"
+  ],
+  "compression": "none"
+}

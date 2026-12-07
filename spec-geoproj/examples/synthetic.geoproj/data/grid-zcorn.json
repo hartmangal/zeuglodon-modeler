@@ -1,0 +1,14 @@
+{
+  "dtype": "float32",
+  "shape": [
+    144
+  ],
+  "order": "C",
+  "endian": "little",
+  "nodata": null,
+  "files": [
+    "grid-zcorn.bin"
+  ],
+  "compression": "none",
+  "unit": "m"
+}

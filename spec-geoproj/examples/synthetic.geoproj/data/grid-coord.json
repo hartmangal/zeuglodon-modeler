@@ -1,0 +1,14 @@
+{
+  "dtype": "float32",
+  "shape": [
+    16,
+    6
+  ],
+  "order": "C",
+  "endian": "little",
+  "nodata": null,
+  "files": [
+    "grid-coord.bin"
+  ],
+  "compression": "none"
+}

@@ -1,0 +1,15 @@
+{
+  "dtype": "float32",
+  "shape": [
+    6,
+    8
+  ],
+  "order": "C",
+  "endian": "little",
+  "nodata": null,
+  "files": [
+    "hz-top.bin"
+  ],
+  "compression": "none",
+  "unit": "m"
+}

@@ -1,0 +1,14 @@
+{
+  "dtype": "float32",
+  "shape": [
+    18
+  ],
+  "order": "C",
+  "endian": "little",
+  "nodata": null,
+  "files": [
+    "prop-poro.bin"
+  ],
+  "compression": "none",
+  "unit": "fraction"
+}

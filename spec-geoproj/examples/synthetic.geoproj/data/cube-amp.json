@@ -1,0 +1,16 @@
+{
+  "dtype": "float32",
+  "shape": [
+    4,
+    4,
+    16
+  ],
+  "order": "C",
+  "endian": "little",
+  "nodata": null,
+  "files": [
+    "cube-amp.bin"
+  ],
+  "compression": "none",
+  "unit": "amplitude"
+}
