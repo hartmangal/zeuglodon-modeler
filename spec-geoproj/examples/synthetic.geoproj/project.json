@@ -1,0 +1,126 @@
+{
+  "format": "geoproj",
+  "formatVersion": "1.0.0-draft1",
+  "project": {
+    "name": "Synthetic example",
+    "uuid": "00000000-0000-4000-8000-000000000001",
+    "created": "2026-12-06T08:30:00Z",
+    "modified": "2026-12-06T08:30:00Z"
+  },
+  "crs": {
+    "kind": "local",
+    "xyUnit": "m"
+  },
+  "generator": [
+    {
+      "app": "make-example",
+      "version": "0",
+      "time": "2026-12-06T08:30:00Z"
+    }
+  ],
+  "items": [
+    {
+      "id": "seis-1",
+      "type": "seismic3d",
+      "name": "Synthetic cube",
+      "storage": "embedded",
+      "domain": "time",
+      "survey": {
+        "inlineRange": [
+          1,
+          4,
+          1
+        ],
+        "xlineRange": [
+          1,
+          4,
+          1
+        ],
+        "origin": [
+          0,
+          0
+        ],
+        "inlineVector": [
+          0,
+          25
+        ],
+        "xlineVector": [
+          25,
+          0
+        ]
+      },
+      "samples": {
+        "start": 0,
+        "step": 4,
+        "count": 16,
+        "unit": "ms"
+      },
+      "array": "data/cube-amp.json"
+    },
+    {
+      "id": "hz-top",
+      "type": "horizon",
+      "name": "Top reservoir",
+      "storage": "embedded",
+      "domain": "depth",
+      "surface": {
+        "grid": {
+          "origin": [
+            0,
+            0
+          ],
+          "dx": 25,
+          "dy": 25,
+          "nx": 8,
+          "ny": 6
+        },
+        "z": "data/hz-top.json"
+      },
+      "pick": {
+        "method": "import"
+      }
+    },
+    {
+      "id": "grid-1",
+      "type": "grid3d",
+      "name": "Tiny grid",
+      "storage": "embedded",
+      "kind": "cornerpoint",
+      "dims": [
+        3,
+        3,
+        2
+      ],
+      "coord": {
+        "array": "data/grid-coord.json"
+      },
+      "zcorn": {
+        "array": "data/grid-zcorn.json"
+      },
+      "actnum": {
+        "array": "data/grid-actnum.json"
+      }
+    },
+    {
+      "id": "poro-1",
+      "type": "property",
+      "name": "PORO",
+      "storage": "embedded",
+      "gridId": "grid-1",
+      "kind": "continuous",
+      "unit": "fraction",
+      "array": "data/prop-poro.json"
+    },
+    {
+      "id": "future-1",
+      "type": "x-future-thing",
+      "name": "Unknown type kept",
+      "storage": "embedded"
+    }
+  ],
+  "extensions": {
+    "org.example.test": {
+      "note": "unknown extension kept"
+    }
+  }
+}
